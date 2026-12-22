@@ -77,3 +77,18 @@ Confirmé que pom.xml ya trae Spring Security (por lo que se necesita el Securit
 
 **4. Qué cambié y cómo lo verifiqué** (documentación, pruebas, navegador):
 Creé los archivos en backend/api-huella/src/main/ y src/app/, y validé con npm run calificar -- 5 (pruebas JUnit del backend y Vitest de Angular).
+
+---
+## Fase 6 · Los adoptantes ingresan (login con JWT)
+
+**1. Qué le pedí a la IA (el prompt):**
+Guía paso a paso para implementar el login con BCrypt y JWT en Spring Boot (SeguridadConfig, TokenService, AuthController, NoAutorizadoException) y el manejo de sesión en Angular (AuthService, página Login y saludo/salida en Encabezado).
+
+**2. Qué me propuso (resumen, sin pegar todo):**
+Configurar BCryptPasswordEncoder, JwtEncoder y JwtDecoder (HS256), validar contraseñas con matches sin escribir claves en texto plano, responder el mismo 401 ante correo o contraseña incorrectos, validar el JWT con JwtDecoder en /api/auth/yo sin exponer la contraseña, y centralizar huella_token y el estado de sesión en AuthService usando signals.
+
+**3. Qué detecté** (señales de Angular viejo, errores o cosas que no entendía):
+Verifiqué que ninguna página ni componente toque localStorage, que /api/auth/yo use un record propio (UsuarioRespuesta) sin el campo de contraseña, y que las contraseñas nunca aparezcan en el código fuente del backend.
+
+**4. Qué cambié y cómo lo verifiqué** (documentación, pruebas, navegador):
+Apliqué los cambios en el backend y frontend y validé con npm run calificar -- 6 y npm run calificar -- 5 para confirmar que ambas fases quedan en verde.

@@ -19,4 +19,10 @@ public class ManejadorErrores {
     public ErrorRespuesta manejarDatosInvalidos(DatosInvalidosException ex) {
         return new ErrorRespuesta(ex.getMessage());
     }
+
+    @ExceptionHandler(NoAutorizadoException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public ErrorRespuesta manejarNoAutorizado(NoAutorizadoException ex) {
+        return new ErrorRespuesta(ex.getMessage());
+    }
 }

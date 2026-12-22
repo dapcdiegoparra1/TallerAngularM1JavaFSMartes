@@ -1,0 +1,25 @@
+<section class="tarjeta">
+    <h2 class="listado__titulo">Ingresar</h2>
+
+    @if (error(); as mensaje) {
+    <p class="mensaje mensaje--error" data-testid="mensaje-error">{{ mensaje }}</p>
+    }
+
+    <form (submit)="enviar($event)">
+        <div class="campo">
+            <label for="correo">Correo</label>
+            <input id="correo" type="email" data-testid="input-correo" [value]="correo()"
+                (input)="actualizarCorreo($event)" />
+        </div>
+
+        <div class="campo">
+            <label for="contrasena">Contraseña</label>
+            <input id="contrasena" type="password" data-testid="input-contrasena" [value]="contrasena()"
+                (input)="actualizarContrasena($event)" />
+        </div>
+
+        <div class="tarjeta__acciones">
+            <button type="submit" class="boton" data-testid="ingresar">Ingresar</button>
+        </div>
+    </form>
+</section>

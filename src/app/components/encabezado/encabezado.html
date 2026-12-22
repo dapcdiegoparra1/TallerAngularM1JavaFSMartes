@@ -13,5 +13,14 @@
       </span>
     </a>
     <a routerLink="/mis-solicitudes" routerLinkActive="activo">Mis solicitudes</a>
+
+    @if (auth.estaAutenticado()) {
+    <span data-testid="saludo">Hola, {{ primerNombre() }}</span>
+    <button type="button" class="boton boton--secundario" data-testid="salir" (click)="salir()">
+      Salir
+    </button>
+    } @else {
+    <a routerLink="/login" routerLinkActive="activo">Ingresar</a>
+    }
   </nav>
 </header>
