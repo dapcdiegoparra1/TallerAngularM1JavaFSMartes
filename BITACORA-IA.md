@@ -62,3 +62,18 @@ Verifiqué que no se usara HttpClientModule, constructor(private http: HttpClien
 
 **4. Qué cambié y cómo lo verifiqué** (documentación, pruebas, navegador):
 Apliqué los cambios manualmente y validé con npm run calificar -- M1 para comprobar las 124 pruebas del Módulo 1 (Fases 1 a 4), además de probar con el backend local (api-modulo1.jar) y ng serve.
+
+---
+## Fase 5 · Tu propio backend y retirar una solicitud
+
+**1. Qué le pedí a la IA (el prompt):**
+Guía paso a paso para implementar el backend propio en Spring Boot (MascotaController, SolicitudService, SolicitudController, @RestControllerAdvice y SeguridadConfig inicial) y la funcionalidad de listar y retirar solicitudes en Angular (SolicitudesApi y MisSolicitudes).
+
+**2. Qué me propuso (resumen, sin pegar todo):**
+Separar el backend en paquetes seguridad, error, mascota y solicitud, usar AtomicInteger para los códigos HUE-, centralizar errores en un @RestControllerAdvice, responder 204 en DELETE, y en Angular eliminar la fila solo dentro del next del subscribe mostrando el mensaje del servidor si falla.
+
+**3. Qué detecté** (señales de Angular viejo, errores o cosas que no entendía):
+Confirmé que pom.xml ya trae Spring Security (por lo que se necesita el SecurityFilterChain base para no bloquear las rutas en Fase 5), que el código no dependa de lista.size() y que MisSolicitudes no importe HttpClient.
+
+**4. Qué cambié y cómo lo verifiqué** (documentación, pruebas, navegador):
+Creé los archivos en backend/api-huella/src/main/ y src/app/, y validé con npm run calificar -- 5 (pruebas JUnit del backend y Vitest de Angular).
