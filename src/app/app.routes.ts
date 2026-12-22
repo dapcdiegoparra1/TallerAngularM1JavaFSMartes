@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { autenticadoGuard } from './guards/autenticado-guard';
 import { Inicio } from './pages/inicio/inicio';
 import { NoEncontrada } from './pages/no-encontrada/no-encontrada';
 
@@ -23,6 +24,7 @@ export const routes: Routes = [
     },
     {
         path: 'mis-solicitudes',
+        canActivate: [autenticadoGuard],
         loadComponent: () =>
             import('./pages/mis-solicitudes/mis-solicitudes').then((m) => m.MisSolicitudes),
         title: 'Huella Amiga · Mis solicitudes',

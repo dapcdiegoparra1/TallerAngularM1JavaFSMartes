@@ -1,10 +1,13 @@
 package co.huellaamiga.api.solicitud;
 
+import co.huellaamiga.api.error.AccesoDenegadoException;
 import co.huellaamiga.api.error.DatosInvalidosException;
 import co.huellaamiga.api.error.NoEncontradoException;
 import co.huellaamiga.api.mascota.Mascota;
 import co.huellaamiga.api.mascota.MascotaRepositorio;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.springframework.stereotype.Service;
@@ -14,17 +17,20 @@ public class SolicitudService {
 
     private final MascotaRepositorio mascotaRepositorio;
     private final List<SolicitudRegistrada> solicitudes = new CopyOnWriteArrayList<>();
+    private final Map<String, String> duenos = new ConcurrentHashMap<>();
     private final AtomicInteger secuencia = new AtomicInteger(1000);
 
     public SolicitudService(MascotaRepositorio mascotaRepositorio) {
         this.mascotaRepositorio = mascotaRepositorio;
     }
 
-    public List<SolicitudRegistrada> listar() {
-        return List.copyOf(solicitudes);
+    public List<SolicitudRegistrada> listar(String correoDueno) {
+        return solicitudes.stream()
+                .filter(s -> correoDueno.equalsIgnoreCase(duenos.get(s.codigo())))
+                .toList();
     }
 
-    public SolicitudRegistrada registrar(SolicitudAdopcion solicitud) {
+    public SolicitudRegistrada registrar(SolicitudAdopcion solicitud, String correoDueno) {
         if (solicitud == null
                 || solicitud.mascotaId() == null
                 || estaVacio(solicitud.nombreCompleto())
@@ -49,15 +55,21 @@ public class SolicitudService {
                 solicitud.nombreCompleto().trim(),
                 correo,
                 solicitud.motivo().trim());
+        duenos.put(codigo, correoDueno);
         solicitudes.add(registrada);
         return registrada;
     }
 
-    public void retirar(String codigo) {
-        boolean eliminada = solicitudes.removeIf(s -> s.codigo().equals(codigo));
-        if (!eliminada) {
+    public void retirar(String codigo, String correoDueno) {
+        String dueno = duenos.get(codigo);
+        if (dueno == null) {
             throw new NoEncontradoException("Esa solicitud no existe.");
         }
+        if (!dueno.equalsIgnoreCase(correoDueno)) {
+            throw new AccesoDenegadoException("Esa solicitud es de otra persona.");
+        }
+        solicitudes.removeIf(s -> s.codigo().equals(codigo));
+        duenos.remove(codigo);
     }
 
     private boolean estaVacio(String texto) {

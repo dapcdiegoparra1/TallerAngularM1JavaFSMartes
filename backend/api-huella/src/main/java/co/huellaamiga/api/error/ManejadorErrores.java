@@ -25,4 +25,10 @@ public class ManejadorErrores {
     public ErrorRespuesta manejarNoAutorizado(NoAutorizadoException ex) {
         return new ErrorRespuesta(ex.getMessage());
     }
+
+    @ExceptionHandler(AccesoDenegadoException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public ErrorRespuesta manejarAccesoDenegado(AccesoDenegadoException ex) {
+        return new ErrorRespuesta(ex.getMessage());
+    }
 }

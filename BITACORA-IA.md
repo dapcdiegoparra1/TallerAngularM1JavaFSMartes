@@ -92,3 +92,19 @@ Verifiqué que ninguna página ni componente toque localStorage, que /api/auth/y
 
 **4. Qué cambié y cómo lo verifiqué** (documentación, pruebas, navegador):
 Apliqué los cambios en el backend y frontend y validé con npm run calificar -- 6 y npm run calificar -- 5 para confirmar que ambas fases quedan en verde.
+
+---
+
+## Fase 7 · Cada adoptante, sus solicitudes
+
+**1. Qué le pedí a la IA (el prompt):**
+Implementar los cambios completos de la Fase 7: proteger `/api/solicitudes/**` con JWT y propiedad por usuario en Spring Boot, y crear los interceptores funcionales (`authInterceptor`, `erroresInterceptor`), el guard `autenticadoGuard` y el regreso con `returnUrl` en Angular.
+
+**2. Qué me propuso (resumen, sin pegar todo):**
+Configurar `.requestMatchers("/api/solicitudes/**").authenticated()` + `.oauth2ResourceServer(jwt)` en `SeguridadConfig`, identificar al dueño con `@AuthenticationPrincipal Jwt` y responder `403` mediante `AccesoDenegadoException` en `@RestControllerAdvice`; en Angular, crear interceptores y guard funcionales (`HttpInterceptorFn`, `CanActivateFn`), usar `Injector` en `erroresInterceptor` para evitar ciclo NG0200, registrar ambos en `app.config.ts`, proteger `mis-solicitudes` con `UrlTree` y leer `returnUrl` en `Login`.
+
+**3. Qué detecté** (señales de Angular viejo, errores o cosas que no entendía):
+Verifiqué que no se usaran clases (`implements HttpInterceptor` / `CanActivate`), que el token no se enviara por URL ni se imprimiera en consola, que el dueño saliera siempre del `sub` del JWT (nunca del cuerpo del formulario), y que el orden de las reglas en `SecurityFilterChain` pusiera `/api/solicitudes/**` antes de `anyRequest().permitAll()`.
+
+**4. Qué cambié y cómo lo verifiqué** (documentación, pruebas, navegador):
+Se revisaron todos los archivos modificados en backend y frontend y se validó manualmente con `npm run calificar -- 7`, `npm run calificar -- 6` y `npm run calificar -- 5`.

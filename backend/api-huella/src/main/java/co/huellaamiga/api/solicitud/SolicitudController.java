@@ -2,6 +2,8 @@ package co.huellaamiga.api.solicitud;
 
 import java.util.List;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -22,19 +24,21 @@ public class SolicitudController {
     }
 
     @GetMapping
-    public List<SolicitudRegistrada> listar() {
-        return service.listar();
+    public List<SolicitudRegistrada> listar(@AuthenticationPrincipal Jwt token) {
+        return service.listar(token.getSubject());
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public SolicitudRegistrada registrar(@RequestBody SolicitudAdopcion solicitud) {
-        return service.registrar(solicitud);
+    public SolicitudRegistrada registrar(
+            @RequestBody SolicitudAdopcion solicitud,
+            @AuthenticationPrincipal Jwt token) {
+        return service.registrar(solicitud, token.getSubject());
     }
 
     @DeleteMapping("/{codigo}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void retirar(@PathVariable String codigo) {
-        service.retirar(codigo);
+    public void retirar(@PathVariable String codigo, @AuthenticationPrincipal Jwt token) {
+        service.retirar(codigo, token.getSubject());
     }
 }
